@@ -1,0 +1,202 @@
+[
+  {
+    "log_id": "LOG-0001",
+    "timestamp": "2026-06-14T09:58:12Z",
+    "device_name": "CORE-RTR-01",
+    "device_type": "router",
+    "log_type": "syslog",
+    "severity": "WARNING",
+    "facility": "BGP",
+    "message": "%BGP-5-ADJCHANGE: neighbor 203.0.113.1 Down BGP Notification sent: Hold Timer Expired"
+  },
+  {
+    "log_id": "LOG-0002",
+    "timestamp": "2026-06-14T09:59:45Z",
+    "device_name": "CORE-RTR-01",
+    "device_type": "router",
+    "log_type": "syslog",
+    "severity": "ERROR",
+    "facility": "BGP",
+    "message": "%BGP-3-NOTIFICATION: sent to neighbor 203.0.113.1 4/0 (hold time expired) 0 bytes"
+  },
+  {
+    "log_id": "LOG-0003",
+    "timestamp": "2026-06-14T10:00:05Z",
+    "device_name": "CORE-RTR-01",
+    "device_type": "router",
+    "log_type": "syslog",
+    "severity": "CRITICAL",
+    "facility": "BGP",
+    "message": "%BGP-5-ADJCHANGE: neighbor 203.0.113.1 (TRANSIT-ISP-A) Down — state changed to Idle. 280,000 prefixes withdrawn."
+  },
+  {
+    "log_id": "LOG-0004",
+    "timestamp": "2026-06-14T10:00:07Z",
+    "device_name": "CORE-RTR-01",
+    "device_type": "router",
+    "log_type": "syslog",
+    "severity": "CRITICAL",
+    "facility": "LINEPROTO",
+    "message": "%LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/0/0, changed state to down. Loss of carrier signal detected."
+  },
+  {
+    "log_id": "LOG-0005",
+    "timestamp": "2026-06-14T10:00:08Z",
+    "device_name": "CORE-RTR-01",
+    "device_type": "router",
+    "log_type": "syslog",
+    "severity": "INFO",
+    "facility": "ROUTING",
+    "message": "%OSPF-6-ADJCHG: Process 1, Nbr 10.0.1.2 on GigabitEthernet0/0/1 from FULL to LOADING. Sending LSA flood for topology change."
+  },
+  {
+    "log_id": "LOG-0006",
+    "timestamp": "2026-06-14T10:00:10Z",
+    "device_name": "CORE-RTR-01",
+    "device_type": "router",
+    "log_type": "syslog",
+    "severity": "INFO",
+    "facility": "ROUTING",
+    "message": "%IP-5-WEBSERVER_UNREACHABLE: Default route 0.0.0.0/0 via 203.0.113.1 removed. Failover to backup route via 10.0.1.2 (ISP-B) activated."
+  },
+  {
+    "log_id": "LOG-0007",
+    "timestamp": "2026-06-14T10:00:15Z",
+    "device_name": "CORE-RTR-02",
+    "device_type": "router",
+    "log_type": "syslog",
+    "severity": "WARNING",
+    "facility": "BGP",
+    "message": "%BGP-5-ADJCHANGE: Receiving unexpected traffic burst. 280,000 new BGP prefixes being processed from failover. CPU 78% and climbing."
+  },
+  {
+    "log_id": "LOG-0008",
+    "timestamp": "2026-06-14T10:00:22Z",
+    "device_name": "CORE-RTR-02",
+    "device_type": "router",
+    "log_type": "syslog",
+    "severity": "ERROR",
+    "facility": "INTERFACE",
+    "message": "%LINK-3-UPDOWN: Interface GigabitEthernet0/0/0 utilization spike detected — input rate 9.7Gbps on 10G interface. Threshold: 9.0Gbps (90%)."
+  },
+  {
+    "log_id": "LOG-0009",
+    "timestamp": "2026-06-14T10:00:35Z",
+    "device_name": "CORE-RTR-02",
+    "device_type": "router",
+    "log_type": "syslog",
+    "severity": "ERROR",
+    "facility": "SYSTEM",
+    "message": "%SYS-3-CPUHOG: CPU overloaded 92% — process: ip_bgp_process consuming 68% CPU. BGP route table update storm in progress."
+  },
+  {
+    "log_id": "LOG-0010",
+    "timestamp": "2026-06-14T10:00:48Z",
+    "device_name": "AGG-SW-01",
+    "device_type": "switch",
+    "log_type": "syslog",
+    "severity": "WARNING",
+    "facility": "INTERFACE",
+    "message": "%LINEPROTO-5-UPDOWN: TenGigabitEthernet1/0/1 utilization 72% — above warning threshold 70%. Possible congestion from upstream router failover."
+  },
+  {
+    "log_id": "LOG-0011",
+    "timestamp": "2026-06-14T10:01:30Z",
+    "device_name": "FW-01",
+    "device_type": "firewall",
+    "log_type": "syslog",
+    "severity": "WARNING",
+    "facility": "CONN",
+    "message": "%ASA-4-411001: Line protocol on Interface GigabitEthernet0/1, changed state — high traffic detected. Connection table at 78% capacity (780K/1M sessions)."
+  },
+  {
+    "log_id": "LOG-0012",
+    "timestamp": "2026-06-14T10:01:45Z",
+    "device_name": "SDWAN-EDGE-01",
+    "device_type": "sdwan",
+    "log_type": "event",
+    "severity": "WARNING",
+    "facility": "WAN",
+    "message": "SD-WAN path monitor: MPLS path to NYC-DC1 quality degraded. Packet loss: 8.2%, Jitter: 45ms, Latency: 145ms. BWPS policy rebalancing to Internet path."
+  },
+  {
+    "log_id": "LOG-0013",
+    "timestamp": "2026-06-14T10:02:05Z",
+    "device_name": "LB-01",
+    "device_type": "load_balancer",
+    "log_type": "event",
+    "severity": "ERROR",
+    "facility": "POOL",
+    "message": "Pool member /Common/app-server-pool/192.168.30.15:8080 (APP-SERVER-03) marked DOWN after 3 consecutive HTTP health-check failures. Monitor: /Common/http_monitor"
+  },
+  {
+    "log_id": "LOG-0014",
+    "timestamp": "2026-06-14T10:02:08Z",
+    "device_name": "LB-01",
+    "device_type": "load_balancer",
+    "log_type": "event",
+    "severity": "WARNING",
+    "facility": "POOL",
+    "message": "Virtual server /Common/customer-portal (10.100.0.10:443) pool availability reduced to 66% (2/3 members UP). Performance may degrade."
+  },
+  {
+    "log_id": "LOG-0015",
+    "timestamp": "2026-06-14T10:02:25Z",
+    "device_name": "DB-SERVER-01",
+    "device_type": "database",
+    "log_type": "syslog",
+    "severity": "ERROR",
+    "facility": "POSTGRESQL",
+    "message": "LOG: replication slot 'replica_slot_1' inactive for 180s. Standby DB-SERVER-02 replication lag: 180 seconds (WAL sender blocked). Network latency to replica: 2800ms."
+  },
+  {
+    "log_id": "LOG-0016",
+    "timestamp": "2026-06-14T10:02:30Z",
+    "device_name": "DB-SERVER-01",
+    "device_type": "database",
+    "log_type": "syslog",
+    "severity": "ERROR",
+    "facility": "POSTGRESQL",
+    "message": "ERROR: connection to server at 192.168.20.11 (DB-SERVER-02) failed: could not connect to the server: Connection timed out. WAL receiver process terminated."
+  },
+  {
+    "log_id": "LOG-0017",
+    "timestamp": "2026-06-14T10:02:55Z",
+    "device_name": "APP-SERVER-03",
+    "device_type": "server",
+    "log_type": "syslog",
+    "severity": "ERROR",
+    "facility": "APPLICATION",
+    "message": "[SpringBoot] HikariPool-1 - Connection is not available, request timed out after 30000ms. Pool size: 200/200 active. Queue depth: 1240."
+  },
+  {
+    "log_id": "LOG-0018",
+    "timestamp": "2026-06-14T10:03:00Z",
+    "device_name": "APP-SERVER-03",
+    "device_type": "server",
+    "log_type": "syslog",
+    "severity": "CRITICAL",
+    "facility": "APPLICATION",
+    "message": "[SpringBoot] java.net.SocketTimeoutException: Connection timed out to DB-SERVER-01:5432 after 12000ms. Customer-facing API returning 503 Service Unavailable."
+  },
+  {
+    "log_id": "LOG-0019",
+    "timestamp": "2026-06-14T10:03:10Z",
+    "device_name": "WIN-SERVER-01",
+    "device_type": "server",
+    "log_type": "event",
+    "severity": "ERROR",
+    "facility": "WINDOWS",
+    "message": "Service Control Manager: The TelecomBillingService service terminated with the following service-specific error: Unable to connect to database endpoint 192.168.20.10:5432. Error code: 0x80004005."
+  },
+  {
+    "log_id": "LOG-0020",
+    "timestamp": "2026-06-14T10:03:20Z",
+    "device_name": "CORE-RTR-01",
+    "device_type": "router",
+    "log_type": "syslog",
+    "severity": "INFO",
+    "facility": "BGP",
+    "message": "%BGP-6-ADJCHANGE: neighbor 203.0.113.1 retry timer started — will attempt reconnect in 120 seconds (attempt 1/unlimited)."
+  }
+]

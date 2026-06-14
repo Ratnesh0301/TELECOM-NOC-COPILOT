@@ -1,0 +1,251 @@
+{
+  "description": "TelecomCorp NYC-DC1 Network Topology",
+  "last_updated": "2026-06-14T09:00:00Z",
+  "nodes": [
+    {
+      "id": "TRANSIT-ISP-A",
+      "type": "external",
+      "vendor": "ISP-A",
+      "model": "External BGP Peer",
+      "site": "ISP-A-POP",
+      "ip": "203.0.113.1",
+      "asn": 65001,
+      "role": "internet_transit",
+      "status": "UNREACHABLE"
+    },
+    {
+      "id": "TRANSIT-ISP-B",
+      "type": "external",
+      "vendor": "ISP-B",
+      "model": "External BGP Peer",
+      "site": "ISP-B-POP",
+      "ip": "203.0.113.2",
+      "asn": 65002,
+      "role": "internet_transit",
+      "status": "UP"
+    },
+    {
+      "id": "CORE-RTR-01",
+      "type": "router",
+      "vendor": "Cisco",
+      "model": "ASR-9001",
+      "site": "NYC-DC1",
+      "ip": "10.0.0.1",
+      "asn": 65100,
+      "role": "core",
+      "status": "DEGRADED"
+    },
+    {
+      "id": "CORE-RTR-02",
+      "type": "router",
+      "vendor": "Cisco",
+      "model": "ASR-9001",
+      "site": "NYC-DC1",
+      "ip": "10.0.0.2",
+      "asn": 65100,
+      "role": "core",
+      "status": "CRITICAL"
+    },
+    {
+      "id": "AGG-SW-01",
+      "type": "switch",
+      "vendor": "Cisco",
+      "model": "Nexus 7K",
+      "site": "NYC-DC1",
+      "ip": "10.0.1.1",
+      "role": "aggregation",
+      "status": "OK"
+    },
+    {
+      "id": "FW-01",
+      "type": "firewall",
+      "vendor": "Cisco",
+      "model": "ASA-5545X",
+      "site": "NYC-DC1",
+      "ip": "10.0.2.1",
+      "role": "perimeter",
+      "status": "OK"
+    },
+    {
+      "id": "LB-01",
+      "type": "load_balancer",
+      "vendor": "F5",
+      "model": "BIG-IP 4000",
+      "site": "NYC-DC1",
+      "ip": "192.168.10.5",
+      "role": "application_delivery",
+      "status": "DEGRADED"
+    },
+    {
+      "id": "DB-SERVER-01",
+      "type": "server",
+      "vendor": "Dell",
+      "model": "PowerEdge R750 / PostgreSQL-15",
+      "site": "NYC-DC1",
+      "ip": "192.168.20.10",
+      "role": "database_primary",
+      "os": "Ubuntu 22.04",
+      "status": "DEGRADED"
+    },
+    {
+      "id": "APP-SERVER-03",
+      "type": "server",
+      "vendor": "HP",
+      "model": "ProLiant DL380 / SpringBoot",
+      "site": "NYC-DC1",
+      "ip": "192.168.30.15",
+      "role": "application",
+      "os": "Ubuntu 22.04",
+      "status": "CRITICAL"
+    },
+    {
+      "id": "WIN-SERVER-01",
+      "type": "server",
+      "vendor": "Dell",
+      "model": "PowerEdge R650 / Windows Server 2022",
+      "site": "NYC-DC1",
+      "ip": "192.168.40.5",
+      "role": "billing_service",
+      "os": "Windows Server 2022",
+      "status": "DEGRADED"
+    },
+    {
+      "id": "SDWAN-EDGE-01",
+      "type": "sdwan",
+      "vendor": "VeloCloud",
+      "model": "VCE-540",
+      "site": "NYC-OFFICE",
+      "ip": "10.1.0.1",
+      "role": "sdwan_edge",
+      "status": "DEGRADED"
+    }
+  ],
+  "links": [
+    {
+      "id": "LNK-001",
+      "source": "TRANSIT-ISP-A",
+      "target": "CORE-RTR-01",
+      "type": "EBGP_PEERING",
+      "protocol": "BGP",
+      "capacity_gbps": 10,
+      "interface_source": "ISP-A-PORT",
+      "interface_target": "GigabitEthernet0/0/0",
+      "direction": "upstream",
+      "status": "DOWN"
+    },
+    {
+      "id": "LNK-002",
+      "source": "TRANSIT-ISP-B",
+      "target": "CORE-RTR-02",
+      "type": "EBGP_PEERING",
+      "protocol": "BGP",
+      "capacity_gbps": 10,
+      "interface_source": "ISP-B-PORT",
+      "interface_target": "GigabitEthernet0/0/0",
+      "direction": "upstream",
+      "status": "UP"
+    },
+    {
+      "id": "LNK-003",
+      "source": "CORE-RTR-01",
+      "target": "CORE-RTR-02",
+      "type": "IBGP_PEERING",
+      "protocol": "BGP+OSPF",
+      "capacity_gbps": 10,
+      "interface_source": "GigabitEthernet0/0/1",
+      "interface_target": "GigabitEthernet0/0/1",
+      "direction": "peer",
+      "status": "UP"
+    },
+    {
+      "id": "LNK-004",
+      "source": "CORE-RTR-01",
+      "target": "AGG-SW-01",
+      "type": "L3_LINK",
+      "protocol": "OSPF",
+      "capacity_gbps": 10,
+      "direction": "downstream",
+      "status": "UP"
+    },
+    {
+      "id": "LNK-005",
+      "source": "CORE-RTR-02",
+      "target": "AGG-SW-01",
+      "type": "L3_LINK",
+      "protocol": "OSPF",
+      "capacity_gbps": 10,
+      "direction": "downstream",
+      "status": "UP"
+    },
+    {
+      "id": "LNK-006",
+      "source": "AGG-SW-01",
+      "target": "FW-01",
+      "type": "L2_TRUNK",
+      "protocol": "802.1Q",
+      "capacity_gbps": 10,
+      "direction": "downstream",
+      "status": "UP"
+    },
+    {
+      "id": "LNK-007",
+      "source": "FW-01",
+      "target": "LB-01",
+      "type": "L3_LINK",
+      "protocol": "IP",
+      "capacity_gbps": 1,
+      "direction": "downstream",
+      "status": "UP"
+    },
+    {
+      "id": "LNK-008",
+      "source": "LB-01",
+      "target": "APP-SERVER-03",
+      "type": "L3_LINK",
+      "protocol": "HTTP/HTTPS",
+      "capacity_gbps": 1,
+      "direction": "downstream",
+      "status": "DEGRADED"
+    },
+    {
+      "id": "LNK-009",
+      "source": "AGG-SW-01",
+      "target": "DB-SERVER-01",
+      "type": "L3_LINK",
+      "protocol": "IP",
+      "capacity_gbps": 1,
+      "direction": "downstream",
+      "status": "UP"
+    },
+    {
+      "id": "LNK-010",
+      "source": "AGG-SW-01",
+      "target": "WIN-SERVER-01",
+      "type": "L3_LINK",
+      "protocol": "IP",
+      "capacity_gbps": 1,
+      "direction": "downstream",
+      "status": "UP"
+    },
+    {
+      "id": "LNK-011",
+      "source": "CORE-RTR-01",
+      "target": "SDWAN-EDGE-01",
+      "type": "WAN_LINK",
+      "protocol": "SD-WAN/MPLS",
+      "capacity_gbps": 1,
+      "direction": "downstream",
+      "status": "DEGRADED"
+    },
+    {
+      "id": "LNK-012",
+      "source": "APP-SERVER-03",
+      "target": "DB-SERVER-01",
+      "type": "APPLICATION_LINK",
+      "protocol": "PostgreSQL/TCP",
+      "capacity_gbps": 1,
+      "direction": "downstream",
+      "status": "DEGRADED"
+    }
+  ]
+}

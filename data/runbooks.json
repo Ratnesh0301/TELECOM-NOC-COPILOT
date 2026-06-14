@@ -1,0 +1,166 @@
+[
+  {
+    "runbook_id": "RB-001",
+    "title": "BGP Session Down — ISP Transit Recovery",
+    "issue_types": ["BGP_SESSION_DOWN"],
+    "device_types": ["router"],
+    "severity": "P1",
+    "estimated_ttd_minutes": 30,
+    "owner_team": "Network-Engineering",
+    "steps": {
+      "immediate": [
+        "1. Verify BGP state: 'show bgp neighbor <peer-ip> | include BGP state'",
+        "2. Check physical interface to ISP: 'show interfaces <intf> | include line protocol'",
+        "3. Confirm traffic has failed over to backup ISP path (CORE-RTR-02)",
+        "4. Call ISP-A NOC hotline: +1-800-ISP-ANOC and open emergency ticket",
+        "5. Notify Network Engineering and NOC Manager (P1 bridge call)"
+      ],
+      "short_term": [
+        "6. Get ISP-A ticket number and expected ETA for resolution",
+        "7. Monitor CORE-RTR-02 link utilization — if >90%, consider rate-limiting non-critical traffic",
+        "8. Apply QoS policy to prioritize critical traffic on backup path if needed",
+        "9. Update customers via Status Page if outage exceeds SLA threshold (15 min)"
+      ],
+      "long_term": [
+        "10. Review BGP hold-timer settings with ISP-A (consider reducing from 90s to 30s)",
+        "11. Evaluate upgrade of CORE-RTR-02 backup link from 10G to 40G for N+1 headroom",
+        "12. Schedule post-incident review with ISP-A within 5 business days",
+        "13. Update Business Continuity Plan with lessons learned"
+      ]
+    },
+    "automation_possible": true,
+    "automation_notes": "Traffic failover to ISP-B is automatic via BGP. No manual intervention needed for failover itself.",
+    "escalation": {
+      "team": "Network-Engineering",
+      "contact": "network-oncall@telecomcorp.com",
+      "condition": "If BGP session not restored within 30 minutes"
+    },
+    "vendor_contact": {
+      "name": "ISP-A NOC",
+      "phone": "+1-800-ISP-ANOC",
+      "portal": "https://noc.ispa.example.com"
+    }
+  },
+  {
+    "runbook_id": "RB-002",
+    "title": "High Link Utilization — Core Router",
+    "issue_types": ["HIGH_LINK_UTILIZATION"],
+    "device_types": ["router", "switch"],
+    "severity": "P2",
+    "estimated_ttd_minutes": 20,
+    "owner_team": "NOC-L2",
+    "steps": {
+      "immediate": [
+        "1. Confirm utilization: 'show interfaces <intf> | include rate'",
+        "2. Check if congestion is caused by traffic failover from another link/router",
+        "3. Identify top talkers: 'show ip cache flow | head 20' (NetFlow)",
+        "4. Apply temporary QoS: prioritize voice/video, rate-limit bulk data transfers"
+      ],
+      "short_term": [
+        "5. Coordinate with upstream team to re-balance traffic if failover scenario",
+        "6. Consider activating additional paths or ECMP if available",
+        "7. Notify capacity planning team if utilization sustained above 80% for >15 min"
+      ],
+      "long_term": [
+        "8. Submit capacity upgrade request if link consistently above 70% utilization",
+        "9. Review traffic engineering policies for better load distribution"
+      ]
+    },
+    "automation_possible": true,
+    "automation_notes": "QoS policy can be applied automatically via NETCONF/YANG. Traffic re-balance via BGP communities."
+  },
+  {
+    "runbook_id": "RB-003",
+    "title": "Database Replication Lag",
+    "issue_types": ["DB_REPLICATION_LAG"],
+    "device_types": ["database", "server"],
+    "severity": "P2",
+    "estimated_ttd_minutes": 45,
+    "owner_team": "DBA-Team",
+    "steps": {
+      "immediate": [
+        "1. Check replication lag: SELECT now() - pg_last_xact_replay_timestamp() AS replication_delay;",
+        "2. Identify root cause: network congestion vs DB overload",
+        "3. Check WAL sender status on primary: SELECT * FROM pg_stat_replication;",
+        "4. If lag > 10 minutes and growing: consider pausing non-critical replica workloads"
+      ],
+      "short_term": [
+        "5. If network issue: coordinate with NOC to resolve network congestion first",
+        "6. Monitor replication catch-up rate once network restored",
+        "7. Alert application teams if replica queries may return stale data"
+      ],
+      "long_term": [
+        "8. Consider dedicated replication network VLAN for isolation from traffic spikes",
+        "9. Review max_wal_size and wal_keep_size PostgreSQL parameters",
+        "10. Implement replication lag alerting at 30s/60s/120s thresholds"
+      ]
+    },
+    "automation_possible": false,
+    "escalation": {
+      "team": "DBA-Team",
+      "contact": "dba-oncall@telecomcorp.com",
+      "condition": "If replication lag exceeds 5 minutes"
+    }
+  },
+  {
+    "runbook_id": "RB-004",
+    "title": "Load Balancer — Backend Pool Member Down",
+    "issue_types": ["BACKEND_MEMBER_DOWN"],
+    "device_types": ["load_balancer", "server"],
+    "severity": "P2",
+    "estimated_ttd_minutes": 20,
+    "owner_team": "App-Ops",
+    "steps": {
+      "immediate": [
+        "1. Confirm which pool member is down on F5: tmsh show ltm pool <pool-name>",
+        "2. Check application server health: curl -I http://<server-ip>:8080/health",
+        "3. Verify network connectivity: ping <server-ip> from LB management",
+        "4. Check server CPU/memory: if overloaded, investigate root cause"
+      ],
+      "short_term": [
+        "5. If network issue (not server): coordinate with NOC to fix network",
+        "6. If server issue: restart application service if safe to do so",
+        "7. Manually re-enable pool member once server is healthy: tmsh modify ltm pool <pool> member <member> session user-enabled"
+      ],
+      "long_term": [
+        "8. Review health monitor sensitivity thresholds",
+        "9. Ensure application can handle graceful degradation with reduced pool members"
+      ]
+    },
+    "automation_possible": true,
+    "automation_notes": "F5 iRules can auto-redirect traffic. Pool member recovery is automatic when health check passes."
+  },
+  {
+    "runbook_id": "RB-005",
+    "title": "Application Server — Connection Pool Exhausted",
+    "issue_types": ["CONNECTION_POOL_EXHAUSTED"],
+    "device_types": ["server"],
+    "severity": "P2",
+    "estimated_ttd_minutes": 30,
+    "owner_team": "App-Ops",
+    "steps": {
+      "immediate": [
+        "1. Check active DB connections from app server: ss -tn | grep :5432 | wc -l",
+        "2. Check application thread dump for database connection wait: kill -3 <java-pid>",
+        "3. If DB is unavailable (network issue): this is a cascading symptom — fix network first",
+        "4. Temporary: restart application gracefully if customer-facing errors > 5 min"
+      ],
+      "short_term": [
+        "5. Once DB connectivity restored, connection pool should recover automatically",
+        "6. Monitor pool recovery: check actuator/metrics endpoint",
+        "7. Clear request queue backlog — may need to shed some queued requests"
+      ],
+      "long_term": [
+        "8. Implement circuit-breaker pattern to prevent cascade on DB outage",
+        "9. Review HikariCP pool sizing and connection timeout settings",
+        "10. Add connection pool metrics dashboard to Grafana"
+      ]
+    },
+    "automation_possible": false,
+    "escalation": {
+      "team": "App-Ops",
+      "contact": "app-ops-oncall@telecomcorp.com",
+      "condition": "Customer-facing errors sustained > 5 minutes"
+    }
+  }
+]
