@@ -1,0 +1,50 @@
+BGP Neighbor Down
+
+Possible Causes:
+- WAN link failure
+- Interface shutdown
+- Routing process crash
+- ACL blocking TCP 179
+
+Validation:
+show ip bgp summary
+show interfaces
+show logging
+
+Remediation:
+clear ip bgp *
+restart routing process
+
+------------------------------------------------
+
+OSPF Adjacency Failure
+
+Possible Causes:
+- MTU mismatch
+- Interface flap
+- Authentication mismatch
+
+Validation:
+show ip ospf neighbor
+show interface
+
+Remediation:
+reset adjacency
+verify MTU
+
+------------------------------------------------
+
+Interface Down
+
+Possible Causes:
+- Fiber cut
+- SFP failure
+- Admin shutdown
+
+Validation:
+show interfaces
+show inventory
+
+Remediation:
+replace transceiver
+shut/no shut

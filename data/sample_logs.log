@@ -1,0 +1,7 @@
+Jan 15 10:20:00 RTR-DEL-01 BGP neighbor 192.168.1.2 down
+Jan 15 10:20:02 RTR-DEL-01 ERROR BGP session reset
+Jan 15 10:20:05 RTR-DEL-01 CRITICAL Route withdrawal started
+
+Jan 15 10:21:00 SW-DEL-02 Interface TenGig0/1 down
+Jan 15 10:21:10 SW-DEL-02 WARNING excessive CRC errors
+Jan 15 10:21:15 SW-DEL-02 ERROR link failure detected
